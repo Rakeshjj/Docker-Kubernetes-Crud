@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-docker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: springboot-docker
+  template:
+    metadata:
+      labels:
+        app: springboot-docker
+    spec:
+      containers:
+        - name: springboot-docker
+          image: rakesharkitin/springboot-docker
+          ports:
+            - containerPort: 8080
